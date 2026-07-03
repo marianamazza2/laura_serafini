@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laura · Arteterapia</title>
+<meta name="description" content="Arteterapia con Laura. Un espacio para expresar, procesar y conocerte a través del arte. Sesiones individuales, presenciales y online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fondo:#F5EFE4;
+    --arena:#E3D5C0;
+    --terracota:#C4744E;
+    --terracota-osc:#A85B38;
+    --ocre:#DDA94E;
+    --salvia:#93A17E;
+    --carbon:#33302B;
+    --carbon-70:rgba(51,48,43,.72);
+    --carbon-45:rgba(51,48,43,.45);
+    --linea:rgba(51,48,43,.14);
+    --serif:'Newsreader',Georgia,serif;
+    --sans:'DM Sans',system-ui,sans-serif;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--fondo);color:var(--carbon);
+    font-family:var(--sans);font-size:clamp(16px,1.05vw,17px);
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--terracota);color:var(--fondo)}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--terracota);font-weight:500;display:inline-block;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+  h1{font-size:clamp(2.9rem,7vw,4.6rem)}
+  h2{font-size:clamp(2rem,4.4vw,3rem)}
+  h3{font-size:clamp(1.25rem,2vw,1.5rem)}
+  em{
+    font-style:normal;color:inherit;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M5 15 C55 6 120 20 175 12 C220 6 265 16 295 11' fill='none' stroke='%23C4744E' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:0 94%;background-size:100% .34em;
+    padding-bottom:.06em;white-space:nowrap;
+  }
+  .lead{font-size:clamp(1.1rem,1.8vw,1.32rem);color:var(--carbon-70);line-height:1.6}
+  .trazo{display:block;color:var(--ocre)}
+
+  /* botones */
+  .btn{
+    display:inline-flex;align-items:center;gap:.55em;
+    min-height:52px;padding:0 28px;border-radius:40px;
+    font-family:var(--sans);font-size:1rem;font-weight:500;
+    text-decoration:none;cursor:pointer;border:1px solid transparent;
+    transition:transform .25s ease,background .25s ease,color .25s ease;
+  }
+  .btn-primary{background:var(--terracota);color:var(--fondo)}
+  .btn-primary:hover{background:var(--terracota-osc);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--carbon);border-color:var(--linea)}
+  .btn-ghost:hover{border-color:var(--carbon);transform:translateY(-2px)}
+  .btn-wa{background:var(--salvia);color:#22281A}
+  .btn-wa:hover{background:#7f8e6b;transform:translateY(-2px)}
+  :focus-visible{outline:2.5px solid var(--terracota-osc);outline-offset:3px;border-radius:6px}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(245,239,228,.82);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:var(--serif);font-size:1.35rem;letter-spacing:.01em}
+  .brand span{color:var(--terracota)}
+  .nav-links{display:none;gap:32px;align-items:center}
+  .nav-links a{text-decoration:none;font-size:.95rem;color:var(--carbon-70);transition:color .2s}
+  .nav-links a:hover{color:var(--carbon)}
+  .nav-cta{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--terracota-osc);
+    border:1px solid var(--terracota);padding:9px 18px;border-radius:30px;transition:.2s}
+  .nav-cta:hover{background:var(--terracota);color:var(--fondo)}
+  @media(min-width:860px){.nav-links{display:flex}}
+
+  section{padding:clamp(72px,10vw,128px) 0}
+
+  /* hero */
+  .hero{position:relative;padding-top:clamp(56px,8vw,96px);overflow:hidden}
+  .hero-grid{display:grid;gap:48px;align-items:center}
+  @media(min-width:920px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:64px}}
+  .hero h1{margin:22px 0 26px}
+  .hero .lead{max-width:34ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-art{position:relative;justify-self:center;width:100%;max-width:420px}
+  .hero-art svg{width:100%;height:auto;display:block}
+
+  /* acerca */
+  .acerca-grid{display:grid;gap:44px;align-items:start}
+  @media(min-width:880px){.acerca-grid{grid-template-columns:.85fr 1.15fr;gap:72px}}
+  .retrato{position:relative;border-radius:18px;overflow:hidden;background:var(--arena);
+    aspect-ratio:4/5;max-width:420px}
+  .retrato svg{position:absolute;inset:0;width:100%;height:100%}
+  .retrato .tag{position:absolute;left:18px;bottom:16px;background:var(--fondo);
+    color:var(--carbon-70);font-size:.8rem;padding:6px 13px;border-radius:20px}
+  .acerca-body p{margin-bottom:18px;color:var(--carbon-70)}
+  .acerca-body h2{margin:14px 0 22px}
+  .cred{margin-top:24px;padding-top:22px;border-top:1px solid var(--linea);
+    display:flex;flex-wrap:wrap;gap:10px}
+  .cred span{font-size:.85rem;background:rgba(147,161,126,.18);color:#3f4a30;
+    padding:7px 14px;border-radius:20px}
+
+  /* que es */
+  .quees{background:var(--carbon);color:var(--fondo)}
+  .quees .eyebrow{color:var(--ocre)}
+  .quees h2{max-width:16ch;margin:20px 0 20px}
+  .quees .lead{color:rgba(245,239,228,.72);max-width:52ch}
+  .quees em{color:#fff}
+  .cards{display:grid;gap:22px;margin-top:56px}
+  @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{border:1px solid rgba(245,239,228,.16);border-radius:16px;padding:30px 26px;
+    transition:transform .3s ease,border-color .3s ease}
+  .card:hover{transform:translateY(-4px);border-color:var(--ocre)}
+  .card .num{font-family:var(--serif);font-size:2rem;color:var(--ocre);line-height:1}
+  .card h3{margin:16px 0 10px;color:var(--fondo)}
+  .card p{color:rgba(245,239,228,.66);font-size:.98rem}
+
+  /* metodologia */
+  .metodo h2{margin:20px 0 14px}
+  .metodo .lead{max-width:46ch;margin-bottom:56px}
+  .pasos{display:grid;gap:2px;border:1px solid var(--linea);border-radius:18px;overflow:hidden;background:var(--linea)}
+  @media(min-width:760px){.pasos{grid-template-columns:repeat(4,1fr)}}
+  .paso{background:var(--fondo);padding:32px 26px;transition:background .3s ease}
+  .paso:hover{background:#efe7d8}
+  .paso .p-n{font-family:var(--serif);font-style:normal;font-size:1.15rem;color:var(--terracota)}
+  .paso h3{font-size:1.2rem;margin:14px 0 10px}
+  .paso p{font-size:.94rem;color:var(--carbon-70)}
+  .modalidad{margin-top:40px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+    font-size:.95rem;color:var(--carbon-70)}
+  .modalidad .pill{display:inline-flex;align-items:center;gap:8px;background:var(--arena);
+    padding:9px 16px;border-radius:24px;color:var(--carbon)}
+
+  /* galeria */
+  .galeria{background:#efe7d8}
+  .gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:44px}
+  .gal-head h2{margin-top:14px}
+  .gal-head .nota{font-size:.85rem;color:var(--carbon-45);max-width:30ch}
+  .grid-gal{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:820px){.grid-gal{grid-template-columns:repeat(3,1fr)}}
+  .obra{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--fondo)}
+  .obra.tall{aspect-ratio:auto}
+  @media(min-width:820px){.obra.tall{grid-row:span 2;aspect-ratio:auto}}
+  .obra svg{position:absolute;inset:0;width:100%;height:100%}
+  .obra .cap{position:absolute;left:14px;bottom:12px;font-size:.78rem;
+    background:rgba(245,239,228,.86);padding:5px 12px;border-radius:16px;color:var(--carbon-70)}
+
+  /* contacto */
+  .contacto-grid{display:grid;gap:48px}
+  @media(min-width:900px){.contacto-grid{grid-template-columns:.9fr 1.1fr;gap:72px}}
+  .contacto h2{margin:18px 0 18px}
+  .contacto .lead{max-width:34ch;margin-bottom:28px}
+  .wa-line{margin-top:26px;font-size:.95rem;color:var(--carbon-70)}
+  form{background:var(--fondo);border:1px solid var(--linea);border-radius:20px;padding:clamp(26px,3vw,40px)}
+  .field{margin-bottom:20px}
+  .field label{display:block;font-size:.9rem;font-weight:500;margin-bottom:8px}
+  .field input,.field textarea{
+    width:100%;font-family:var(--sans);font-size:1rem;color:var(--carbon);
+    background:#fbf7ef;border:1px solid var(--linea);border-radius:12px;
+    padding:14px 16px;min-height:52px;transition:border-color .2s,background .2s}
+  .field textarea{min-height:118px;resize:vertical;line-height:1.6}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--terracota);background:#fff}
+  .field .opt{color:var(--carbon-45);font-weight:400}
+  form .btn-primary{width:100%;justify-content:center;margin-top:6px}
+  .form-ok{display:none;text-align:center;padding:20px 0}
+  .form-ok.show{display:block}
+  .form-ok .tick{width:56px;height:56px;border-radius:50%;background:var(--salvia);
+    display:inline-flex;align-items:center;justify-content:center;color:#22281A;font-size:1.6rem;margin-bottom:14px}
+  .form-ok h3{margin-bottom:8px}
+  .form-ok p{color:var(--carbon-70);font-size:.95rem}
+
+  /* footer */
+  footer{background:var(--carbon);color:rgba(245,239,228,.75);padding:64px 0 40px}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:flex-start}
+  .foot-brand{font-family:var(--serif);font-size:1.6rem;color:var(--fondo)}
+  .foot-brand span{color:var(--ocre)}
+  .foot-col h4{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ocre);margin-bottom:14px;font-weight:500;font-family:var(--sans)}
+  .foot-col a{display:block;text-decoration:none;color:rgba(245,239,228,.75);
+    font-size:.95rem;margin-bottom:9px;transition:color .2s}
+  .foot-col a:hover{color:var(--fondo)}
+  .foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(245,239,228,.14);
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.85rem;color:rgba(245,239,228,.5)}
+  .foot-bottom a{color:var(--ocre);text-decoration:none}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn,.card,.paso{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="brand">Laura<span>_</span></div>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#acerca">Acerca de mí</a>
+      <a href="#arteterapia">Arteterapia</a>
+      <a href="#metodo">Cómo trabajo</a>
+      <a href="#galeria">Galería</a>
+    </nav>
+    <a href="#contacto" class="nav-cta">Reservar sesión</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <span class="eyebrow">Arteterapia · Barcelona &amp; online</span>
+      <h1>Un espacio para <em>habitarte</em> a través del arte.</h1>
+      <p class="lead">No hace falta saber dibujar. Solo animarte a expresar lo que a veces no encuentra palabras.</p>
+      <div class="hero-cta">
+        <a href="#contacto" class="btn btn-primary">Reservar una sesión</a>
+        <a href="#arteterapia" class="btn btn-ghost">Qué es la arteterapia</a>
+      </div>
+    </div>
+    <div class="hero-art reveal in" aria-hidden="true">
+      <svg viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg">
+        <path d="M210 30c95 0 165 60 165 165s-55 235-175 235S35 320 35 205 115 30 210 30Z" fill="#E3D5C0"/>
+        <path d="M120 150c50-40 130-30 160 20 34 56-4 120-58 150-70 39-150 5-160-60-7-48 20-88 58-110Z" fill="#93A17E" opacity=".85"/>
+        <path d="M235 120c46 8 84 52 74 104-9 47-56 78-104 70-9-2-8-4 2-9 40-20 66-58 60-104-4-32-20-55-42-70-8-5-2-8 10 9Z" fill="#C4744E"/>
+        <circle cx="150" cy="255" r="46" fill="#DDA94E"/>
+        <path d="M90 300c60 30 150 34 230-8" fill="none" stroke="#33302B" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+        <path d="M140 360c50 22 110 20 150-6" fill="none" stroke="#A85B38" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="285" cy="200" r="11" fill="#33302B"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ACERCA -->
+<section id="acerca">
+  <div class="wrap acerca-grid">
+    <div class="retrato reveal" aria-label="Foto de Laura (placeholder)">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="500" fill="#E3D5C0"/>
+        <circle cx="200" cy="205" r="92" fill="#C4744E" opacity=".9"/>
+        <path d="M70 500c0-90 58-150 130-150s130 60 130 150Z" fill="#93A17E"/>
+        <path d="M40 120c70 40 250 40 320-10" fill="none" stroke="#DDA94E" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+      </svg>
+      <span class="tag">Foto de Laura</span>
+    </div>
+    <div class="acerca-body reveal">
+      <span class="eyebrow">Acerca de mí</span>
+      <h2>Hola, soy Laura</h2>
+      <p>Soy arteterapeuta y acompaño a personas que atraviesan momentos de cambio, ansiedad o búsqueda personal. En mis sesiones el arte no se juzga ni se evalúa: es un lenguaje para poner afuera lo que a veces cuesta decir.</p>
+      <p>Llegué a la arteterapia después de mi propio proceso creativo, y desde entonces creo profundamente que crear es una forma de conocerse. Mi trabajo es sostener un espacio seguro donde puedas explorar sin presión y a tu ritmo.</p>
+      <div class="cred">
+        <span>Arteterapeuta certificada</span>
+        <span>Formación en artes visuales</span>
+        <span>+6 años acompañando procesos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUE ES -->
+<section id="arteterapia" class="quees">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Qué es</span>
+      <h2>El arte es el <em>medio</em>, no el fin.</h2>
+      <p class="lead">La arteterapia es un proceso terapéutico donde usás la creación —pintar, dibujar, modelar— como puente hacia lo que sentís. No se trata de hacer algo lindo, sino de habilitar un canal distinto al de las palabras.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="num">01</div>
+        <h3>Expresar sin palabras</h3>
+        <p>Poné afuera emociones que cuesta nombrar. La imagen dice lo que todavía no sabés cómo contar.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">02</div>
+        <h3>Procesar lo que pesa</h3>
+        <p>Transitá ansiedad, duelos, transiciones y estrés desde un lugar más amable con vos misma.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">03</div>
+        <h3>Conocerte mejor</h3>
+        <p>Descubrí patrones, recursos y partes tuyas que aparecen cuando dejás de controlar el resultado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METODOLOGIA -->
+<section id="metodo" class="metodo">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Cómo trabajo</span>
+      <h2>Una sesión, <em>paso a paso</em></h2>
+      <p class="lead">No necesitás experiencia previa ni materiales. Cada encuentro sigue un ritmo cuidado para que te sientas en confianza desde el primer minuto.</p>
+    </div>
+    <div class="pasos reveal">
+      <div class="paso">
+        <div class="p-n">i.</div>
+        <h3>Encuadre</h3>
+        <p>Conversamos sobre cómo llegás y qué te gustaría explorar ese día.</p>
+      </div>
+      <div class="paso">
+        <div class="p-n">ii.</div>
+        <h3>Propuesta creativa</h3>
+        <p>Te invito a una consigna simple con la técnica que mejor te acompañe.</p>
+      </div>
+      <div class="paso">
+        <div class="p-n">iii.</div>
+        <h3>Producción</h3>
+        <p>Creás a tu ritmo, sin corrección ni juicio. El proceso importa más que la obra.</p>
+      </div>
+      <div class="paso">
+        <div class="p-n">iv.</div>
+        <h3>Reflexión</h3>
+        <p>Miramos juntas lo que surgió y qué te dice sobre este momento.</p>
+      </div>
+    </div>
+    <div class="modalidad reveal">
+      <span class="pill">Individual</span>
+      <span class="pill">Grupal</span>
+      <span class="pill">Presencial · Barcelona</span>
+      <span class="pill">Online</span>
+      <span>Sesiones de 60–75 min.</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" class="galeria">
+  <div class="wrap">
+    <div class="gal-head reveal">
+      <div>
+        <span class="eyebrow">Galería</span>
+        <h2>El espacio y <em>las obras</em></h2>
+      </div>
+      <p class="nota">Se comparten materiales, obras y el espacio de trabajo cuidando siempre la confidencialidad de cada proceso.</p>
+    </div>
+    <div class="grid-gal reveal">
+      <div class="obra tall">
+        <svg viewBox="0 0 300 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="300" height="620" fill="#E3D5C0"/>
+          <path d="M40 120c80-50 150 20 90 110-50 76-30 150 40 180 60 26 40 120-40 130" fill="none" stroke="#C4744E" stroke-width="14" stroke-linecap="round"/>
+          <circle cx="200" cy="200" r="60" fill="#DDA94E" opacity=".85"/>
+          <path d="M60 460c60 30 140 20 190-20" fill="none" stroke="#93A17E" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="120" cy="540" r="30" fill="#33302B" opacity=".8"/>
+        </svg>
+        <span class="cap">Obra en proceso</span>
+      </div>
+      <div class="obra">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="300" height="300" fill="#93A17E"/>
+          <circle cx="150" cy="150" r="90" fill="#F5EFE4" opacity=".85"/>
+          <circle cx="150" cy="150" r="46" fill="#C4744E"/>
+        </svg>
+        <span class="cap">Círculos</span>
+      </div>
+      <div class="obra">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="300" height="300" fill="#DDA94E"/>
+          <path d="M20 220c80-140 180-140 260 0" fill="none" stroke="#33302B" stroke-width="12" stroke-linecap="round"/>
+          <path d="M20 160c80-120 180-120 260 0" fill="none" stroke="#A85B38" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <span class="cap">Trazos</span>
+      </div>
+      <div class="obra">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="300" height="300" fill="#33302B"/>
+          <rect x="40" y="40" width="100" height="220" rx="12" fill="#C4744E"/>
+          <rect x="160" y="90" width="100" height="170" rx="12" fill="#DDA94E"/>
+          <circle cx="90" cy="90" r="26" fill="#F5EFE4"/>
+        </svg>
+        <span class="cap">Materiales</span>
+      </div>
+      <div class="obra">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="300" height="300" fill="#E3D5C0"/>
+          <path d="M150 40c60 40 90 90 90 140s-40 80-90 80-90-30-90-80 30-100 90-140Z" fill="#93A17E"/>
+          <path d="M150 110c26 20 40 44 40 70s-18 44-40 44-40-18-40-44 14-50 40-70Z" fill="#DDA94E"/>
+        </svg>
+        <span class="cap">El espacio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto">
+  <div class="wrap contacto-grid">
+    <div class="reveal">
+      <span class="eyebrow">Escribime</span>
+      <h2>Demos el <em>primer paso</em>.</h2>
+      <p class="lead">Contame un poco de vos y qué te trae hasta acá. Te respondo en menos de 24&nbsp;horas para coordinar una primera sesión.</p>
+      <div class="wa-line">¿Preferís algo más directo?</div>
+      <a href="https://wa.me/000000000?text=Hola%20Laura,%20me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20las%20sesiones" class="btn btn-wa" style="margin-top:12px" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <div class="reveal">
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" required placeholder="Tu nombre">
+        </div>
+        <div class="field">
+          <label for="contacto-dato">Email o WhatsApp</label>
+          <input type="text" id="contacto-dato" name="contacto" autocomplete="email" required placeholder="Cómo te contacto">
+        </div>
+        <div class="field">
+          <label for="motivo">¿Qué te trae acá? <span class="opt">(opcional)</span></label>
+          <input type="text" id="motivo" name="motivo" placeholder="Ansiedad, un proceso personal, curiosidad…">
+        </div>
+        <div class="field">
+          <label for="mensaje">Tu mensaje</label>
+          <textarea id="mensaje" name="mensaje" required placeholder="Contame lo que quieras compartir"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+        <div class="form-ok" id="form-ok" role="status">
+          <div class="tick" aria-hidden="true">✓</div>
+          <h3>¡Gracias por escribir!</h3>
+          <p>Este es un demo, así que el mensaje no se envía todavía. En la web real llega directo a Laura.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Laura<span>_</span></div>
+        <p style="margin-top:12px;max-width:26ch;font-size:.92rem">Arteterapia para expresar, procesar y conocerte. Barcelona &amp; online.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegación</h4>
+        <a href="#acerca">Acerca de mí</a>
+        <a href="#arteterapia">Arteterapia</a>
+        <a href="#metodo">Cómo trabajo</a>
+        <a href="#galeria">Galería</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contacto</h4>
+        <a href="#contacto">Reservar sesión</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:hola@laura.com">hola@laura.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Laura · Arteterapia</span>
+      <span>Sitio por <a href="#">MAZZMKT_</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const obs=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})
+  },{threshold:.14});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>obs.observe(el));
+
+  const form=document.getElementById('contact-form');
+  form.addEventListener('submit',(ev)=>{
+    ev.preventDefault();
+    const req=['nombre','contacto-dato','mensaje'];
+    let ok=true;
+    req.forEach(id=>{const f=document.getElementById(id);if(!f.value.trim()){f.style.borderColor='#C4744E';ok=false}else{f.style.borderColor=''}});
+    if(!ok)return;
+    Array.from(form.querySelectorAll('.field, button[type=submit]')).forEach(n=>n.style.display='none');
+    document.getElementById('form-ok').classList.add('show');
+  });
+</script>
+</body>
+</html>

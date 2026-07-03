@@ -1,0 +1,174 @@
+import { useState, type FormEvent } from 'react'
+import { site } from '@/data/content'
+import { Reveal } from './Reveal'
+import { Underline } from './Underline'
+
+// Endpoint de Formspree (formspree.io → New form → copiar el ID, ej: "xanbygkd").
+// Se pega en .env como VITE_FORMSPREE_ID.
+const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined
+
+type Status = 'idle' | 'loading' | 'ok' | 'error'
+
+const REQUIRED = ['nombre', 'contacto', 'mensaje']
+
+export function Contacto() {
+  const [status, setStatus] = useState<Status>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
+
+  const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMsg)}`
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = e.currentTarget
+    const data = new FormData(form)
+
+    // Validación básica: marca en terracota los campos requeridos vacíos.
+    let valid = true
+    for (const name of REQUIRED) {
+      const field = form.elements.namedItem(name) as
+        | HTMLInputElement
+        | HTMLTextAreaElement
+        | null
+      const filled = (data.get(name) as string | null)?.trim()
+      if (field) field.style.borderColor = filled ? '' : '#C4744E'
+      if (!filled) valid = false
+    }
+    if (!valid) return
+
+    if (!FORMSPREE_ID) {
+      setErrorMsg(
+        'El formulario aún no está configurado. Escribime por WhatsApp mientras tanto.',
+      )
+      setStatus('error')
+      return
+    }
+
+    setStatus('loading')
+    setErrorMsg('')
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      })
+      if (res.ok) {
+        setStatus('ok')
+        form.reset()
+      } else {
+        const body = (await res.json().catch(() => null)) as
+          | { errors?: { message?: string }[] }
+          | null
+        setErrorMsg(
+          body?.errors?.[0]?.message ??
+            'No se pudo enviar. Probá de nuevo o escribime por WhatsApp.',
+        )
+        setStatus('error')
+      }
+    } catch {
+      setErrorMsg(
+        'No se pudo enviar. Revisá tu conexión o escribime por WhatsApp.',
+      )
+      setStatus('error')
+    }
+  }
+
+  return (
+    <section id="contacto" className="contacto">
+      <div className="wrap contacto-grid">
+        <Reveal>
+          <span className="eyebrow">Escribime</span>
+          <h2>
+            Demos el <Underline>primer paso</Underline>.
+          </h2>
+          <p className="lead">
+            Contame un poco de vos y qué te trae hasta acá. Te respondo en menos
+            de 24&nbsp;horas para coordinar una primera sesión.
+          </p>
+          <div className="wa-line">¿Preferís algo más directo?</div>
+          <a
+            href={waHref}
+            className="btn btn-wa"
+            style={{ marginTop: 12 }}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Escribir por WhatsApp
+          </a>
+        </Reveal>
+        <Reveal>
+          <form onSubmit={handleSubmit} noValidate>
+            {status === 'ok' ? (
+              <div className="form-ok show" role="status">
+                <div className="tick" aria-hidden="true">
+                  ✓
+                </div>
+                <h3>¡Gracias por escribir!</h3>
+                <p>
+                  Recibí tu mensaje. Te respondo en menos de 24&nbsp;horas para
+                  coordinar la primera sesión.
+                </p>
+              </div>
+            ) : (
+              <>
+                <div className="field">
+                  <label htmlFor="nombre">Nombre</label>
+                  <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    autoComplete="name"
+                    required
+                    placeholder="Tu nombre"
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="contacto-dato">Email o WhatsApp</label>
+                  <input
+                    type="text"
+                    id="contacto-dato"
+                    name="contacto"
+                    autoComplete="email"
+                    required
+                    placeholder="Cómo te contacto"
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="motivo">
+                    ¿Qué te trae acá? <span className="opt">(opcional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="motivo"
+                    name="motivo"
+                    placeholder="Ansiedad, un proceso personal, curiosidad…"
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="mensaje">Tu mensaje</label>
+                  <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    required
+                    placeholder="Contame lo que quieras compartir"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={status === 'loading'}
+                >
+                  {status === 'loading' ? 'Enviando…' : 'Enviar mensaje'}
+                </button>
+                {status === 'error' && (
+                  <p className="form-error" role="alert">
+                    {errorMsg}
+                  </p>
+                )}
+              </>
+            )}
+          </form>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
