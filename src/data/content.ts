@@ -60,10 +60,10 @@ export const beneficios: Beneficio[] = [
 export type Paso = { n: string; titulo: string; texto: string }
 
 export const pasos: Paso[] = [
-  { n: 'i.', titulo: 'Encuadre', texto: 'Conversamos sobre cómo llegás y qué te gustaría explorar ese día.' },
-  { n: 'ii.', titulo: 'Propuesta creativa', texto: 'Te invito a una consigna simple con la técnica que mejor te acompañe.' },
-  { n: 'iii.', titulo: 'Producción', texto: 'Creás a tu ritmo, sin corrección ni juicio. El proceso importa más que la obra.' },
-  { n: 'iv.', titulo: 'Reflexión', texto: 'Miramos juntas lo que surgió y qué te dice sobre este momento.' },
+  { n: '1', titulo: 'Encuadre', texto: 'Conversamos sobre cómo llegás y qué te gustaría explorar ese día.' },
+  { n: '2', titulo: 'Propuesta creativa', texto: 'Te invito a una consigna simple con la técnica que mejor te acompañe.' },
+  { n: '3', titulo: 'Producción', texto: 'Creás a tu ritmo, sin corrección ni juicio. El proceso importa más que la obra.' },
+  { n: '4', titulo: 'Reflexión', texto: 'Miramos juntas lo que surgió y qué te dice sobre este momento.' },
 ]
 
 export const modalidades = ['Individual', 'Grupal', 'Presencial · Barcelona', 'Online']
