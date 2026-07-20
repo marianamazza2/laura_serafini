@@ -1,4 +1,5 @@
 import { nav, site } from '@/data/content'
+import { Logo } from './Logo'
 
 export function Footer() {
   return (
@@ -7,8 +8,7 @@ export function Footer() {
         <div className="foot-grid">
           <div>
             <div className="foot-brand">
-              {site.brand}
-              <span>_</span>
+              <Logo />
             </div>
             <p style={{ marginTop: 12, maxWidth: '26ch', fontSize: '.92rem' }}>
               {site.tagline}
@@ -30,12 +30,6 @@ export function Footer() {
             </a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </div>
-        </div>
-        <div className="foot-bottom">
-          <span>© 2026 Laura · Arteterapia</span>
-          <span>
-            Sitio por <a href="#">MAZZMKT_</a>
-          </span>
         </div>
       </div>
     </footer>

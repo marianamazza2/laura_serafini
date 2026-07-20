@@ -9,7 +9,7 @@ const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined
 
 type Status = 'idle' | 'loading' | 'ok' | 'error'
 
-const REQUIRED = ['nombre', 'contacto', 'mensaje']
+const REQUIRED = ['nombre', 'contacto']
 
 export function Contacto() {
   const [status, setStatus] = useState<Status>('idle')
@@ -75,98 +75,108 @@ export function Contacto() {
   return (
     <section id="contacto" className="contacto">
       <div className="wrap contacto-grid">
-        <Reveal>
+        <Reveal className="contacto-intro">
           <span className="eyebrow">Escribime</span>
           <h2>
             Demos el <Underline>primer paso</Underline>.
           </h2>
           <p className="lead">
-            Contame un poco de vos y qué te trae hasta acá. Te respondo en menos
-            de 24&nbsp;horas para coordinar una primera sesión.
+            Contame un poco de vos y qué te trae hasta acá, o escribime directo
+            — vos elegís.
           </p>
-          <div className="wa-line">¿Preferís algo más directo?</div>
-          <a
-            href={waHref}
-            className="btn btn-wa"
-            style={{ marginTop: 12 }}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Escribir por WhatsApp
-          </a>
+          {/* WhatsApp directo — visible en desktop dentro del intro */}
+          <div className="wa-desktop">
+            <div className="wa-line">¿Preferís algo más directo?</div>
+            <a
+              href={waHref}
+              className="btn btn-wa"
+              style={{ marginTop: 12 }}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Escribir por WhatsApp
+            </a>
+          </div>
         </Reveal>
-        <Reveal>
-          <form onSubmit={handleSubmit} noValidate>
-            {status === 'ok' ? (
-              <div className="form-ok show" role="status">
-                <div className="tick" aria-hidden="true">
-                  ✓
-                </div>
-                <h3>¡Gracias por escribir!</h3>
-                <p>
-                  Recibí tu mensaje. Te respondo en menos de 24&nbsp;horas para
-                  coordinar la primera sesión.
-                </p>
-              </div>
-            ) : (
-              <>
-                <div className="field">
-                  <label htmlFor="nombre">Nombre</label>
-                  <input
-                    type="text"
-                    id="nombre"
-                    name="nombre"
-                    autoComplete="name"
-                    required
-                    placeholder="Tu nombre"
-                  />
-                </div>
-                <div className="field">
-                  <label htmlFor="contacto-dato">Email o WhatsApp</label>
-                  <input
-                    type="text"
-                    id="contacto-dato"
-                    name="contacto"
-                    autoComplete="email"
-                    required
-                    placeholder="Cómo te contacto"
-                  />
-                </div>
-                <div className="field">
-                  <label htmlFor="motivo">
-                    ¿Qué te trae acá? <span className="opt">(opcional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="motivo"
-                    name="motivo"
-                    placeholder="Ansiedad, un proceso personal, curiosidad…"
-                  />
-                </div>
-                <div className="field">
-                  <label htmlFor="mensaje">Tu mensaje</label>
-                  <textarea
-                    id="mensaje"
-                    name="mensaje"
-                    required
-                    placeholder="Contame lo que quieras compartir"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  disabled={status === 'loading'}
-                >
-                  {status === 'loading' ? 'Enviando…' : 'Enviar mensaje'}
-                </button>
-                {status === 'error' && (
-                  <p className="form-error" role="alert">
-                    {errorMsg}
+
+        <Reveal className="contacto-card">
+          {/* Selector de canal — visible en mobile. WhatsApp abre wa.me directo. */}
+          <div className="chan-tabs">
+            <span className="chan-tab on">Por formulario</span>
+            <a
+              href={waHref}
+              className="chan-tab chan-tab-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Por WhatsApp
+            </a>
+          </div>
+
+          {/* Panel formulario — siempre visible */}
+          <div className="chan-panel form-panel on">
+            <form onSubmit={handleSubmit} noValidate>
+              {status === 'ok' ? (
+                <div className="form-ok show" role="status">
+                  <div className="tick" aria-hidden="true">
+                    ✓
+                  </div>
+                  <h3>¡Gracias por escribir!</h3>
+                  <p>
+                    Recibí tu mensaje. Te respondo en menos de 24&nbsp;horas para
+                    coordinar la primera sesión.
                   </p>
-                )}
-              </>
-            )}
-          </form>
+                </div>
+              ) : (
+                <>
+                  <div className="field">
+                    <label htmlFor="nombre">Nombre</label>
+                    <input
+                      type="text"
+                      id="nombre"
+                      name="nombre"
+                      autoComplete="name"
+                      required
+                      placeholder="Tu nombre"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="contacto-dato">Email o WhatsApp</label>
+                    <input
+                      type="text"
+                      id="contacto-dato"
+                      name="contacto"
+                      autoComplete="email"
+                      required
+                      placeholder="Cómo te contacto"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="motivo">
+                      ¿Qué te trae acá? <span className="opt">(opcional)</span>
+                    </label>
+                    <textarea
+                      id="motivo"
+                      name="motivo"
+                      placeholder="Ansiedad, un proceso personal, curiosidad…"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={status === 'loading'}
+                  >
+                    {status === 'loading' ? 'Enviando…' : 'Enviar'}
+                  </button>
+                  {status === 'error' && (
+                    <p className="form-error" role="alert">
+                      {errorMsg}
+                    </p>
+                  )}
+                </>
+              )}
+            </form>
+          </div>
         </Reveal>
       </div>
     </section>

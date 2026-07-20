@@ -3,7 +3,7 @@ import { Underline } from './Underline'
 
 export function Hero() {
   return (
-    <section className="hero">
+    <section id="top" className="hero">
       <div className="wrap hero-grid">
         <div className="reveal in">
           <span className="eyebrow">{site.eyebrow}</span>

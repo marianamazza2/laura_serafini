@@ -21,7 +21,9 @@ export function QueEs() {
         <div className="cards">
           {beneficios.map((b) => (
             <Reveal key={b.num} className="card">
-              <div className="num">{b.num}</div>
+              <span className="card-check" aria-hidden="true">
+                ✓
+              </span>
               <h3>{b.titulo}</h3>
               <p>{b.texto}</p>
             </Reveal>

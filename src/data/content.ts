@@ -66,7 +66,7 @@ export const pasos: Paso[] = [
   { n: '4', titulo: 'Reflexión', texto: 'Miramos juntas lo que surgió y qué te dice sobre este momento.' },
 ]
 
-export const modalidades = ['Individual', 'Grupal', 'Presencial · Barcelona', 'Online']
+export const modalidades = ['Individual', 'Grupal', 'Presencial', 'Online']
 
 /* --- Galería --- */
 // TODO: reemplazar los SVG placeholder por fotos reales (mantener aspect-ratio y border-radius)
