@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { modalidades, pasos } from '@/data/content'
+import { metodo, modalidades, pasos } from '@/data/content'
 import { PasoImg } from './PasoImg'
 import { Reveal } from './Reveal'
 import { Underline } from './Underline'
@@ -74,13 +74,22 @@ export function Metodologia() {
         <Reveal>
           <span className="eyebrow">Cómo trabajo</span>
           <h2>
-            <Underline>Una sesión</Underline>
+            <Underline>Acompaño</Underline> cada proceso
           </h2>
-          <p className="lead">
-            No necesitás experiencia previa ni materiales. Cada encuentro sigue
-            un ritmo cuidado para que te sientas en confianza desde el primer
-            minuto.
-          </p>
+          <p className="lead">{metodo.lead}</p>
+          <p className="metodo-inspiracion">{metodo.inspiracion}</p>
+        </Reveal>
+
+        <Reveal className="modalidad">
+          {modalidades.map((m) => (
+            <span className="pill" key={m}>
+              {m}
+            </span>
+          ))}
+        </Reveal>
+
+        <Reveal>
+          <h3 className="metodo-sub">{metodo.sesionTitulo}</h3>
         </Reveal>
 
         <Reveal className="pasos-slider">
@@ -130,15 +139,6 @@ export function Metodologia() {
               ›
             </button>
           </div>
-        </Reveal>
-
-        <Reveal className="modalidad">
-          {modalidades.map((m) => (
-            <span className="pill" key={m}>
-              {m}
-            </span>
-          ))}
-          <span>Sesiones de 60–75 min.</span>
         </Reveal>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { About } from '@/components/About'
 import { QueEs } from '@/components/QueEs'
 import { Metodologia } from '@/components/Metodologia'
 import { Gallery } from '@/components/Gallery'
+import { Cita } from '@/components/Cita'
 import { Contacto } from '@/components/Contacto'
 import { Footer } from '@/components/Footer'
 
@@ -17,6 +18,7 @@ function App() {
         <QueEs />
         <Metodologia />
         <Gallery />
+        <Cita />
         <Contacto />
       </main>
       <Footer />

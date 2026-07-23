@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { site } from '@/data/content'
+import { contacto, site } from '@/data/content'
 import { Reveal } from './Reveal'
 import { Underline } from './Underline'
 
@@ -34,6 +34,18 @@ export function Contacto() {
       if (!filled) valid = false
     }
     if (!valid) return
+
+    // Honeypot anti-spam: si un bot completa el campo oculto, cortamos en silencio.
+    if ((data.get('_gotcha') as string | null)?.trim()) {
+      setStatus('ok')
+      form.reset()
+      return
+    }
+
+    // Si el dato de contacto es un email, lo usamos como Reply-To para que Laura
+    // pueda responder directo desde su casilla.
+    const contactoVal = (data.get('contacto') as string | null)?.trim() ?? ''
+    if (contactoVal.includes('@')) data.set('_replyto', contactoVal)
 
     if (!FORMSPREE_ID) {
       setErrorMsg(
@@ -80,10 +92,7 @@ export function Contacto() {
           <h2>
             Demos el <Underline>primer paso</Underline>.
           </h2>
-          <p className="lead">
-            Contame un poco de vos y qué te trae hasta acá, o escribime directo
-            — vos elegís.
-          </p>
+          <p className="lead">{contacto.lead}</p>
           {/* WhatsApp directo — visible en desktop dentro del intro */}
           <div className="wa-desktop">
             <div className="wa-line">¿Preferís algo más directo?</div>
@@ -129,6 +138,21 @@ export function Contacto() {
                 </div>
               ) : (
                 <>
+                  {/* Asunto del email que recibe Laura */}
+                  <input
+                    type="hidden"
+                    name="_subject"
+                    value="Nueva consulta desde la web de arteterapia"
+                  />
+                  {/* Honeypot anti-spam: oculto para personas, tentador para bots */}
+                  <input
+                    type="text"
+                    name="_gotcha"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    style={{ display: 'none' }}
+                  />
                   <div className="field">
                     <label htmlFor="nombre">Nombre</label>
                     <input

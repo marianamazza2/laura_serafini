@@ -145,7 +145,11 @@ section{padding:clamp(36px,5vw,64px) 0}
 
 /* acerca */
 .acerca-grid{display:grid;gap:44px;align-items:start}
-@media(min-width:880px){.acerca-grid{grid-template-columns:.85fr 1.15fr;gap:72px}}
+@media(min-width:880px){
+  /* La foto (col 1) ocupa el alto del texto; las credenciales van full-width abajo. */
+  .acerca-grid{grid-template-columns:.85fr 1.15fr;gap:16px 72px;align-items:stretch}
+  .retrato{aspect-ratio:auto;height:100%;align-self:stretch}
+}
 .retrato{position:relative;border-radius:18px;overflow:hidden;background:var(--arena);
   aspect-ratio:4/5;max-width:420px}
 .retrato svg{position:absolute;inset:0;width:100%;height:100%}
@@ -153,7 +157,7 @@ section{padding:clamp(36px,5vw,64px) 0}
   color:var(--carbon-70);font-size:.8rem;padding:6px 13px;border-radius:20px}
 .acerca-body p{margin-bottom:18px;color:var(--carbon-70)}
 .acerca-body h2{margin:14px 0 22px}
-.cred{margin-top:24px;padding-top:22px;border-top:1px solid var(--linea);
+.cred{grid-column:1/-1;margin-top:8px;padding-top:22px;border-top:1px solid var(--linea);
   display:flex;flex-wrap:wrap;gap:10px}
 .cred span{font-size:.85rem;background:rgba(147,161,126,.18);color:#3f4a30;
   padding:7px 14px;border-radius:20px}
@@ -163,8 +167,13 @@ section{padding:clamp(36px,5vw,64px) 0}
 .quees{background:var(--fondo);color:var(--carbon)}
 .quees .eyebrow{color:var(--terracota)}
 .quees h2{max-width:16ch;margin:20px 0 20px}
-.quees .lead{color:var(--carbon-70);max-width:52ch}
+.quees .lead{color:var(--carbon-70);max-width:52ch;font-size:16px}
+.quees-parrafo{color:var(--carbon-70);max-width:60ch;margin-top:18px;font-size:.98rem}
 .quees em{color:var(--carbon)}
+@media(min-width:860px){
+  .quees .lead{max-width:none}
+  .quees-parrafo{max-width:none}
+}
 /* Mobile: lista vertical con checks, solo el título */
 .cards{display:flex;flex-direction:column;margin:32px 0 0}
 .card{
@@ -179,6 +188,7 @@ section{padding:clamp(36px,5vw,64px) 0}
 }
 .card h3{margin:0;font-size:1.15rem;color:var(--carbon)}
 .card p{display:none}
+.card-num{display:none}
 
 /* Desktop: vuelven las cards con descripción */
 @media(min-width:760px){
@@ -186,18 +196,43 @@ section{padding:clamp(36px,5vw,64px) 0}
     display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:56px 0 0;
   }
   .card{
-    display:block;background:var(--arena);border-radius:16px;padding:30px 26px;border-bottom:0;
-    transition:transform .3s ease,box-shadow .3s ease;
+    position:relative;display:block;overflow:hidden;
+    background:var(--fondo);border:1px solid var(--linea);
+    border-radius:18px;padding:34px 28px 30px;
+    transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
   }
-  .card:hover{transform:translateY(-4px);box-shadow:0 16px 32px -18px rgba(51,48,43,.3)}
+  .card:last-child{border-bottom:1px solid var(--linea)}
+  /* Acento superior en degradé cálido */
+  .card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--terracota),var(--ocre));
+    opacity:.85;transition:opacity .35s ease;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 22px 40px -22px rgba(51,48,43,.35);
+    border-color:transparent;
+  }
   .card-check{display:none}
-  .card h3{margin:0 0 10px}
-  .card p{display:block;color:var(--carbon-70);font-size:.98rem}
+  .card-num{
+    display:block;font-family:var(--serif);font-size:2.4rem;line-height:1;
+    font-weight:400;color:var(--terracota);opacity:.9;margin-bottom:18px;
+    letter-spacing:-.02em;
+  }
+  .card h3{margin:0 0 12px;font-size:1.28rem}
+  .card p{display:block;color:var(--carbon-70);font-size:.98rem;line-height:1.65}
 }
 
 /* metodologia */
 .metodo h2{margin:20px 0 14px}
-.metodo .lead{max-width:46ch;margin-bottom:56px}
+.metodo .lead{max-width:52ch;margin-bottom:40px;font-size:16px}
+.metodo-inspiracion{max-width:60ch;color:var(--carbon-70);font-size:.98rem;
+  border-left:2px solid var(--salvia);padding-left:18px;margin-bottom:52px}
+@media(min-width:860px){
+  .metodo .lead{max-width:none}
+}
+.metodo-sub{font-family:var(--serif);font-size:1.5rem;font-weight:500;
+  margin-bottom:26px;color:var(--carbon)}
 
 /* --- slider de pasos --- */
 .pasos-slider{position:relative}
@@ -209,7 +244,8 @@ section{padding:clamp(36px,5vw,64px) 0}
 }
 .pasos-track::-webkit-scrollbar{display:none}
 @media(min-width:640px){.pasos-track{grid-auto-columns:47%;margin:0 -24px;padding:6px 24px 22px}}
-@media(min-width:980px){.pasos-track{grid-auto-columns:31.5%}}
+/* Desktop: exactamente 3 tarjetas visibles (sin asomar la 4ª); el resto con flechas. */
+@media(min-width:980px){.pasos-track{grid-auto-columns:calc((100% - 40px) / 3);margin:0;padding:6px 0 22px}}
 
 .paso{
   scroll-snap-align:start;
@@ -244,10 +280,18 @@ section{padding:clamp(36px,5vw,64px) 0}
   background:var(--carbon-45);transition:background .25s ease,transform .25s ease;
 }
 .pasos-dots .dot.on{background:var(--terracota);transform:scale(1.3)}
-.modalidad{margin-top:40px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+.modalidad{margin:0 0 48px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;
   font-size:.95rem;color:var(--carbon-70)}
 .modalidad .pill{display:inline-flex;align-items:center;gap:8px;background:var(--arena);
   padding:9px 16px;border-radius:24px;color:var(--carbon)}
+
+/* cita de cierre */
+.cita{background:var(--carbon);color:var(--fondo);text-align:center}
+.cita blockquote{max-width:34ch;margin:0 auto}
+.cita blockquote p{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.2rem);
+  line-height:1.35;font-weight:400}
+.cita cite{display:block;margin-top:26px;font-style:normal;font-size:.95rem;
+  letter-spacing:.02em;color:var(--ocre)}
 
 /* galeria */
 .galeria{background:#efe7d8}

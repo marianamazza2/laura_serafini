@@ -16,16 +16,16 @@ export function About() {
           <span className="tag">Foto de Laura</span>
         </Reveal>
         <Reveal className="acerca-body">
-          <span className="eyebrow">Acerca de mí</span>
-          <h2>Hola, soy Laura</h2>
+          <span className="eyebrow">Sobre mí</span>
+          <h2>Mi recorrido</h2>
           {bio.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
-          <div className="cred">
-            {credenciales.map((c) => (
-              <span key={c}>{c}</span>
-            ))}
-          </div>
+        </Reveal>
+        <Reveal className="cred">
+          {credenciales.map((c) => (
+            <span key={c}>{c}</span>
+          ))}
         </Reveal>
       </div>
     </section>

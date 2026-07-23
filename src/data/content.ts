@@ -1,81 +1,128 @@
 /* ============================================================
-   Contenido de la web — extraído del mockup.
+   Contenido de la web — texto real provisto por Laura.
    Los valores marcados con TODO son placeholders a reemplazar
-   con los datos reales de Laura.
+   (datos de contacto, fotos, Formspree).
    ============================================================ */
 
 export const site = {
   brand: 'Laura', // TODO: apellido real de Laura si corresponde
-  eyebrow: 'Arteterapia · Barcelona & online',
+  eyebrow: 'Arteterapia · Presencial & online', // TODO: confirmar si querés mostrar una ciudad
   email: 'hola@laura.com', // TODO: email real
   whatsapp: '000000000', // TODO: número real de WhatsApp (formato internacional, sin +)
-  whatsappMsg: 'Hola Laura, me gustaría saber más sobre las sesiones',
+  whatsappMsg: 'Hola Laura, me gustaría saber más sobre las sesiones de arteterapia',
   instagram: 'https://instagram.com', // TODO: perfil real de Instagram
-  tagline: 'Arteterapia para expresar, procesar y conocerte. Barcelona & online.',
+  tagline:
+    'Arteterapia para expresar, procesar y conocerte. Sesiones individuales y talleres, presencial y online.',
 }
 
 export const nav = [
-  { label: 'Acerca de mí', href: '#acerca' },
+  { label: 'Sobre mí', href: '#acerca' },
   { label: 'Arteterapia', href: '#arteterapia' },
   { label: 'Cómo trabajo', href: '#metodo' },
   { label: 'Galería', href: '#galeria' },
 ]
 
-/* --- Acerca de mí --- */
-// TODO: reemplazar por la bio real de Laura
+/* --- Sobre mí · Mi recorrido --- */
 export const bio = [
-  'Soy arteterapeuta y acompaño a personas que atraviesan momentos de cambio, ansiedad o búsqueda personal. En mis sesiones el arte no se juzga ni se evalúa: es un lenguaje para poner afuera lo que a veces cuesta decir.',
-  'Llegué a la arteterapia después de mi propio proceso creativo, y desde entonces creo profundamente que crear es una forma de conocerse. Mi trabajo es sostener un espacio seguro donde puedas explorar sin presión y a tu ritmo.',
+  'Soy Laura, Instructora en Arteterapia, especializada en la Universidad de Buenos Aires (Facultad de Medicina), y acompaño a personas que atraviesan momentos de cambio, malestar o búsqueda personal.',
+  'También soy Maestra y Profesora de Dibujo y Pintura (ISA – UCES), Diseñadora Gráfica (UBA) y actualmente me encuentro cursando la carrera de Psicología.',
+  'Además, realicé numerosos cursos y talleres vinculados con el arte, la creatividad, la expresión y la salud, que enriquecen mi manera de acompañar cada proceso.',
+  'Llegué a la arteterapia después de mi propio recorrido creativo. Fue allí donde descubrí que crear también puede ser una forma de conocerse, de elaborar experiencias y de encontrar nuevos recursos personales. Desde entonces acompaño a otras personas ofreciendo un espacio de escucha, respeto y creatividad, donde cada proceso pueda desarrollarse a su propio ritmo.',
 ]
 
-// TODO: credenciales reales
 export const credenciales = [
-  'Arteterapeuta certificada',
-  'Formación en artes visuales',
-  '+6 años acompañando procesos',
+  'Instructora en Arteterapia (UBA)',
+  'Maestra y Profesora de Dibujo y Pintura (ISA – UCES)',
+  'Diseñadora Gráfica (UBA)',
+  'Estudiante de Psicología',
 ]
 
-/* --- Qué es la arteterapia (cards) --- */
+/* --- Qué es la arteterapia --- */
+export const queEs = {
+  lead: 'La arteterapia es una disciplina que acompaña procesos de transformación personal a través de la creación artística. Utiliza los lenguajes artísticos como una vía para explorar emociones, pensamientos y vivencias que muchas veces resultan difíciles de expresar con palabras.',
+  parrafos: [
+    'No se trata de crear una obra con fines estéticos ni de aprender una técnica artística. Lo verdaderamente importante es el proceso creativo y aquello que surge durante la experiencia de crear. Pueden participar personas de todas las edades y no es necesario tener conocimientos previos de arte.',
+    'La arteterapia puede ser una herramienta de crecimiento personal y bienestar. También puede acompañar a quienes atraviesan situaciones particulares o conviven con afecciones físicas o emocionales. En estos casos, no reemplaza los tratamientos médicos o psicológicos, sino que los complementa.',
+  ],
+}
+
 export type Beneficio = { num: string; titulo: string; texto: string }
 
 export const beneficios: Beneficio[] = [
   {
     num: '01',
     titulo: 'Expresar sin palabras',
-    texto: 'Poné afuera emociones que cuesta nombrar. La imagen dice lo que todavía no sabés cómo contar.',
+    texto:
+      'Encontrar un modo diferente de dar forma a emociones, pensamientos o experiencias que a veces cuesta nombrar.',
   },
   {
     num: '02',
     titulo: 'Procesar lo que pesa',
-    texto: 'Transitá ansiedad, duelos, transiciones y estrés desde un lugar más amable con vos misma.',
+    texto:
+      'Explorar emociones, situaciones o experiencias difíciles desde un espacio creativo, respetuoso y libre de juicios.',
   },
   {
     num: '03',
-    titulo: 'Conocerte mejor',
-    texto: 'Descubrí patrones, recursos y partes tuyas que aparecen cuando dejás de controlar el resultado.',
+    titulo: 'Encontrar nuevas posibilidades',
+    texto:
+      'Identificar recursos y patrones que te permitan conocerte desde nuevas perspectivas a través del proceso creativo.',
   },
 ]
 
-/* --- Metodología (paso a paso) --- */
+/* --- Cómo trabajo --- */
+export const metodo = {
+  titulo: 'Acompaño cada proceso',
+  lead: 'Cada proceso es único. Por eso, las propuestas se adaptan a las necesidades, intereses y tiempos de cada persona. El objetivo no es interpretar una obra ni buscar resultados estéticos, sino generar un espacio donde el hacer artístico facilite la expresión, la reflexión y el encuentro con uno mismo.',
+  inspiracion:
+    'Encuentro una importante inspiración en la obra de Nise da Silveira (1905–1999), médica psiquiatra brasileña que transformó la forma de comprender la salud mental al reconocer el enorme valor terapéutico de la creatividad y la expresión artística.',
+  sesionTitulo: '¿Cómo es una sesión?',
+}
+
 export type Paso = { n: string; titulo: string; texto: string }
 
 export const pasos: Paso[] = [
-  { n: '1', titulo: 'Encuadre', texto: 'Conversamos sobre cómo llegás y qué te gustaría explorar ese día.' },
-  { n: '2', titulo: 'Propuesta creativa', texto: 'Te invito a una consigna simple con la técnica que mejor te acompañe.' },
-  { n: '3', titulo: 'Producción', texto: 'Creás a tu ritmo, sin corrección ni juicio. El proceso importa más que la obra.' },
-  { n: '4', titulo: 'Reflexión', texto: 'Miramos juntas lo que surgió y qué te dice sobre este momento.' },
+  {
+    n: '1',
+    titulo: 'Encuadre',
+    texto:
+      'Un primer momento para conversar, conocer qué te trae a este espacio y definir la propuesta de trabajo.',
+  },
+  {
+    n: '2',
+    titulo: 'Momento de expresión',
+    texto:
+      'Se invita a crear utilizando distintos materiales y recursos artísticos, sin necesidad de experiencia previa.',
+  },
+  {
+    n: '3',
+    titulo: 'Producción artística',
+    texto:
+      'El proceso creativo se desarrolla libremente, respetando el ritmo y la forma de expresión de cada persona.',
+  },
+  {
+    n: '4',
+    titulo: 'Reflexión',
+    texto:
+      'Si la persona lo desea, compartimos una reflexión sobre lo vivido durante la experiencia, integrando aquello que surgió durante el proceso creativo.',
+  },
 ]
 
 export const modalidades = ['Individual', 'Grupal', 'Presencial', 'Online']
 
-/* --- Galería --- */
-// TODO: reemplazar los SVG placeholder por fotos reales (mantener aspect-ratio y border-radius)
-export type Obra = { caption: string; tall?: boolean }
+/* --- Galería · Algunos momentos del recorrido --- */
+export const galeria = {
+  titulo: 'Algunos momentos del recorrido',
+  nota: 'Todo lo compartido y producido dentro del encuadre arteterapéutico es confidencial y forma parte del proceso personal de cada participante.',
+}
 
-export const obras: Obra[] = [
-  { caption: 'Obra en proceso', tall: true },
-  { caption: 'Círculos' },
-  { caption: 'Trazos' },
-  { caption: 'Materiales' },
-  { caption: 'El espacio' },
-]
+/* --- Contacto --- */
+export const contacto = {
+  lead: 'Si estás buscando un espacio de expresión y acompañamiento, será un gusto responder tus consultas y orientarte sobre la modalidad que mejor se adapte a vos. Te invito a comunicarte conmigo para recibir más información sobre sesiones individuales o talleres.',
+}
+
+/* --- Cita de cierre --- */
+export const cita = {
+  texto:
+    'Lo que cura, fundamentalmente, es el estímulo de la creatividad. La creatividad es inherente a la vida.',
+  autor: 'Nise da Silveira',
+}
