@@ -95,11 +95,9 @@ export function Contacto() {
           <p className="lead">{contacto.lead}</p>
           {/* WhatsApp directo — visible en desktop dentro del intro */}
           <div className="wa-desktop">
-            <div className="wa-line">¿Preferís algo más directo?</div>
             <a
               href={waHref}
               className="btn btn-wa"
-              style={{ marginTop: 12 }}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -142,7 +140,7 @@ export function Contacto() {
                   <input
                     type="hidden"
                     name="_subject"
-                    value="Nueva consulta desde la web de arteterapia"
+                    value="Nueva consulta desde la web de Arteterapia"
                   />
                   {/* Honeypot anti-spam: oculto para personas, tentador para bots */}
                   <input
@@ -177,7 +175,7 @@ export function Contacto() {
                   </div>
                   <div className="field">
                     <label htmlFor="motivo">
-                      ¿Qué te trae acá? <span className="opt">(opcional)</span>
+                      ¿Qué te trajo hasta acá? <span className="opt">(opcional)</span>
                     </label>
                     <textarea
                       id="motivo"

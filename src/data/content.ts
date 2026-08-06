@@ -7,9 +7,9 @@
 export const site = {
   brand: 'Laura', // TODO: apellido real de Laura si corresponde
   eyebrow: 'Arteterapia · Presencial & online', // TODO: confirmar si querés mostrar una ciudad
-  email: 'hola@laura.com', // TODO: email real
+  email: 'laubserafini@gmail.com',
   whatsapp: '000000000', // TODO: número real de WhatsApp (formato internacional, sin +)
-  whatsappMsg: 'Hola Laura, me gustaría saber más sobre las sesiones de arteterapia',
+  whatsappMsg: 'Hola Laura, me gustaría saber más sobre las sesiones de Arteterapia',
   instagram: 'https://instagram.com', // TODO: perfil real de Instagram
   tagline:
     'Arteterapia para expresar, procesar y conocerte. Sesiones individuales y talleres, presencial y online.',
@@ -24,25 +24,24 @@ export const nav = [
 
 /* --- Sobre mí · Mi recorrido --- */
 export const bio = [
-  'Soy Laura, Instructora en Arteterapia, especializada en la Universidad de Buenos Aires (Facultad de Medicina), y acompaño a personas que atraviesan momentos de cambio, malestar o búsqueda personal.',
-  'También soy Maestra y Profesora de Dibujo y Pintura (ISA – UCES), Diseñadora Gráfica (UBA) y actualmente me encuentro cursando la carrera de Psicología.',
-  'Además, realicé numerosos cursos y talleres vinculados con el arte, la creatividad, la expresión y la salud, que enriquecen mi manera de acompañar cada proceso.',
-  'Llegué a la arteterapia después de mi propio recorrido creativo. Fue allí donde descubrí que crear también puede ser una forma de conocerse, de elaborar experiencias y de encontrar nuevos recursos personales. Desde entonces acompaño a otras personas ofreciendo un espacio de escucha, respeto y creatividad, donde cada proceso pueda desarrollarse a su propio ritmo.',
+  'Soy Laura, Instructora en Arteterapia, especializada en la Universidad de Buenos Aires (Facultad de Medicina) y acompaño a personas que atraviesan momentos de cambio, malestar emocional o búsqueda personal.',
+  'Mi formación en arte, creatividad y salud enriquece la forma en que acompaño cada proceso.',
+  'Llegué a Arteterapia a partir de mi propio recorrido creativo, dando lugar a este espacio de escucha, respeto y expresión, donde cada persona puede transitar su propio proceso.',
 ]
 
 export const credenciales = [
   'Instructora en Arteterapia (UBA)',
-  'Maestra y Profesora de Dibujo y Pintura (ISA – UCES)',
+  'Maestra y Profesora de Dibujo, Pintura y Diseño (ISA - UCES)',
   'Diseñadora Gráfica (UBA)',
-  'Estudiante de Psicología',
+  'Formación en Psicología',
 ]
 
 /* --- Qué es la arteterapia --- */
 export const queEs = {
-  lead: 'La arteterapia es una disciplina que acompaña procesos de transformación personal a través de la creación artística. Utiliza los lenguajes artísticos como una vía para explorar emociones, pensamientos y vivencias que muchas veces resultan difíciles de expresar con palabras.',
+  lead: 'Arteterapia es una disciplina que utiliza el lenguaje artístico como medio para acompañar procesos de transformación personal, favoreciendo el bienestar emocional.',
   parrafos: [
-    'No se trata de crear una obra con fines estéticos ni de aprender una técnica artística. Lo verdaderamente importante es el proceso creativo y aquello que surge durante la experiencia de crear. Pueden participar personas de todas las edades y no es necesario tener conocimientos previos de arte.',
-    'La arteterapia puede ser una herramienta de crecimiento personal y bienestar. También puede acompañar a quienes atraviesan situaciones particulares o conviven con afecciones físicas o emocionales. En estos casos, no reemplaza los tratamientos médicos o psicológicos, sino que los complementa.',
+    'Lo esencial no es el resultado estético, sino el proceso artístico-expresivo y aquello que emerge durante la experiencia. Está dirigida a personas de todas las edades, sin necesidad de conocimientos previos.',
+    'No reemplaza tratamientos médicos o psicológicos, sino que puede integrarse y complementarlos cuando forman parte del proceso de cada persona.',
   ],
 }
 
@@ -72,9 +71,9 @@ export const beneficios: Beneficio[] = [
 /* --- Cómo trabajo --- */
 export const metodo = {
   titulo: 'Acompaño cada proceso',
-  lead: 'Cada proceso es único. Por eso, las propuestas se adaptan a las necesidades, intereses y tiempos de cada persona. El objetivo no es interpretar una obra ni buscar resultados estéticos, sino generar un espacio donde el hacer artístico facilite la expresión, la reflexión y el encuentro con uno mismo.',
+  lead: 'Cada proceso es único. Por eso, adapto las propuestas a las necesidades y tiempos de cada persona. El objetivo no es interpretar una obra ni alcanzar un resultado estético, sino crear un espacio donde la experiencia artística favorezca la expresión, la reflexión y el encuentro con uno mismo.',
   inspiracion:
-    'Encuentro una importante inspiración en la obra de Nise da Silveira (1905–1999), médica psiquiatra brasileña que transformó la forma de comprender la salud mental al reconocer el enorme valor terapéutico de la creatividad y la expresión artística.',
+    'Me inspira la obra de Nise da Silveira, psiquiatra brasileña que transformó la comprensión de la salud mental al reconocer el valor terapéutico de la creatividad y la expresión artística.',
   sesionTitulo: '¿Cómo es una sesión?',
 }
 
@@ -83,41 +82,43 @@ export type Paso = { n: string; titulo: string; texto: string }
 export const pasos: Paso[] = [
   {
     n: '1',
-    titulo: 'Encuadre',
+    titulo: 'Entrevista',
     texto:
-      'Un primer momento para conversar, conocer qué te trae a este espacio y definir la propuesta de trabajo.',
+      'Un momento previo para conocer qué te trae a este espacio y definir la propuesta de trabajo.',
   },
   {
     n: '2',
-    titulo: 'Momento de expresión',
+    titulo: 'Propuesta',
     texto:
-      'Se invita a crear utilizando distintos materiales y recursos artísticos, sin necesidad de experiencia previa.',
+      'Una invitación a explorar una temática a través de diferentes recursos artísticos.',
   },
   {
     n: '3',
-    titulo: 'Producción artística',
+    titulo: 'Expresión',
     texto:
-      'El proceso creativo se desarrolla libremente, respetando el ritmo y la forma de expresión de cada persona.',
+      'El momento central, en el que se desarrolla el proceso artístico-expresivo, respetando tus tiempos y necesidades.',
   },
   {
     n: '4',
     titulo: 'Reflexión',
     texto:
-      'Si la persona lo desea, compartimos una reflexión sobre lo vivido durante la experiencia, integrando aquello que surgió durante el proceso creativo.',
+      'Un momento de cierre, en el que podés, si lo deseás, compartir lo vivido a través de la palabra oral o escrita.',
   },
 ]
 
-export const modalidades = ['Individual', 'Grupal', 'Presencial', 'Online']
+export const modalidades = ['Individual', 'Grupal', 'Presencial', 'Virtual']
 
-/* --- Galería · Algunos momentos del recorrido --- */
+/* --- Galería · Algunos momentos del proceso --- */
 export const galeria = {
-  titulo: 'Algunos momentos del recorrido',
-  nota: 'Todo lo compartido y producido dentro del encuadre arteterapéutico es confidencial y forma parte del proceso personal de cada participante.',
+  titulo: 'Algunos momentos del proceso',
+  nota: 'Las imágenes compartidas cuentan con autorización y tienen un fin exclusivamente ilustrativo.',
+  notaFuerte:
+    'Todo lo producido y compartido durante las sesiones forma parte del proceso personal y se resguarda con absoluta confidencialidad.',
 }
 
 /* --- Contacto --- */
 export const contacto = {
-  lead: 'Si estás buscando un espacio de expresión y acompañamiento, será un gusto responder tus consultas y orientarte sobre la modalidad que mejor se adapte a vos. Te invito a comunicarte conmigo para recibir más información sobre sesiones individuales o talleres.',
+  lead: 'Si sentís que este espacio puede acompañarte, te invito a escribirme. Voy a responder tus consultas y orientarte para encontrar la modalidad que mejor se adapte a vos.',
 }
 
 /* --- Cita de cierre --- */

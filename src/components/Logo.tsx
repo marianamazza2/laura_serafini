@@ -3,28 +3,18 @@ type LogoProps = {
   label?: string
 }
 
-// Sello circular: badge sólido terracota con las iniciales "LS" (Laura Serafini)
-// en serif clásica, color crema. Funciona como ícono chico (favicon, redes).
+// Logo de Laura Serafini (mandala). Se recorta en círculo desde el CSS
+// (.brand-mono) para el sello chico de header, footer y redes.
 export function Logo({ label = 'Laura Serafini' }: LogoProps) {
   return (
     <span className="brand" aria-label={label}>
-      <svg
+      <img
         className="brand-mono"
-        viewBox="0 0 100 100"
-        role="img"
-        aria-hidden="true"
-      >
-        <circle className="mono-bg" cx="50" cy="50" r="50" />
-        <text
-          className="mono-txt"
-          x="50"
-          y="52"
-          textAnchor="middle"
-          dominantBaseline="central"
-        >
-          LS
-        </text>
-      </svg>
+        src="/assets/logo.webp"
+        alt={label}
+        width={44}
+        height={44}
+      />
     </span>
   )
 }
