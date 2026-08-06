@@ -6,13 +6,11 @@ export function Footer() {
     <footer>
       <div className="wrap">
         <div className="foot-grid">
-          <div>
+          <div className="foot-intro">
             <div className="foot-brand">
               <Logo />
             </div>
-            <p style={{ marginTop: 12, maxWidth: '26ch', fontSize: '.92rem' }}>
-              {site.tagline}
-            </p>
+            <p className="foot-tagline">{site.tagline}</p>
           </div>
           <div className="foot-col">
             <h4>Navegación</h4>

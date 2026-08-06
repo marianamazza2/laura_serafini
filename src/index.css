@@ -283,6 +283,10 @@ section{padding:clamp(36px,5vw,64px) 0}
   font-size:.95rem;color:var(--carbon-70)}
 .modalidad .pill{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;
   background:var(--terracota);color:var(--fondo);padding:7px 14px;border-radius:20px}
+@media(max-width:639px){
+  .modalidad{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .modalidad .pill{justify-content:center;padding:11px 14px}
+}
 
 /* cita de cierre */
 .cita{background:var(--terracota);color:var(--fondo);text-align:center}
@@ -371,7 +375,14 @@ form .btn-primary{width:100%;justify-content:center;margin-top:6px}
 /* footer */
 footer{background:var(--carbon);color:rgba(245,239,228,.75);padding:64px 0 40px}
 .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:flex-start}
-.foot-brand{display:inline-flex}
+.foot-brand{display:inline-flex;flex-shrink:0}
+/* En mobile el logo y el texto van en la misma fila; el texto envuelve al costado. */
+.foot-intro{display:flex;align-items:flex-start;gap:16px;max-width:30ch}
+.foot-tagline{font-size:.92rem}
+@media(min-width:560px){
+  /* En pantallas más anchas vuelve a apilarse (logo arriba, texto debajo). */
+  .foot-intro{flex-direction:column;gap:12px;max-width:26ch}
+}
 .foot-col h4{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
   color:var(--ocre);margin-bottom:14px;font-weight:500;font-family:var(--sans)}
 .foot-col a{display:block;text-decoration:none;color:rgba(245,239,228,.75);
