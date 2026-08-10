@@ -5,7 +5,7 @@ export function Hero() {
   return (
     <section id="top" className="hero">
       <div className="wrap hero-grid">
-        <div className="reveal in">
+        <div className="hero-intro reveal in">
           <span className="eyebrow">{site.eyebrow}</span>
           <h1>
             Un espacio para <Underline>habitarte</Underline> a través del arte
@@ -13,14 +13,6 @@ export function Hero() {
           <p className="lead">
             El arte habla allí donde las palabras no alcanzan…
           </p>
-          <div className="hero-cta">
-            <a href="#contacto" className="btn btn-primary">
-              Reservar una sesión
-            </a>
-            <a href="#arteterapia" className="btn btn-ghost">
-              ¿Qué es Arteterapia?
-            </a>
-          </div>
         </div>
         <div className="hero-art reveal in">
           <img
@@ -30,6 +22,14 @@ export function Hero() {
             height={460}
             loading="eager"
           />
+        </div>
+        <div className="hero-cta reveal in">
+          <a href="#contacto" className="btn btn-primary">
+            Reservar una sesión
+          </a>
+          <a href="#arteterapia" className="btn btn-ghost">
+            ¿Qué es Arteterapia?
+          </a>
         </div>
       </div>
     </section>
