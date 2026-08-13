@@ -97,6 +97,7 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(245,239,228,.82);
 /* panel del menú mobile */
 .nav-mobile{display:none}
 .nav-mobile.open{
+  position:absolute;top:100%;left:0;right:0;z-index:49;
   display:flex;flex-direction:column;gap:6px;
   padding:16px 24px 26px;border-bottom:1px solid var(--linea);
   background:rgba(245,239,228,.98);backdrop-filter:blur(10px);
@@ -145,19 +146,47 @@ section{padding:clamp(36px,5vw,64px) 0}
 .hero-art svg{width:100%;height:auto;display:block}
 .hero-art img{width:100%;height:auto;display:block;aspect-ratio:1/1;
   border-radius:78% 22% 68% 32% / 35% 68% 32% 65%;object-fit:cover}
-/* En mobile la imagen se apila debajo del texto, más chica y centrada. */
-@media(max-width:919px){.hero-art{max-width:320px;margin:0 auto}}
+/* En mobile la imagen se vuelve el fondo del hero: cubre toda la sección
+   con un degradado oscuro y el texto va encima en claro. */
+@media(max-width:919px){
+  .hero{
+    padding-top:0;min-height:100svh;
+    display:flex;align-items:flex-end;
+    background:#241f1a;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;z-index:0;
+    background:
+      linear-gradient(180deg,
+        rgba(26,22,18,.48) 0%,
+        rgba(26,22,18,.30) 22%,
+        rgba(26,22,18,.62) 42%,
+        rgba(26,22,18,.82) 62%,
+        rgba(26,22,18,.92) 100%),
+      url('/assets/portada%20materiales.webp') center/cover no-repeat;
+  }
+  .hero-grid{
+    position:relative;z-index:1;display:block;
+    padding-bottom:clamp(80px,20vw,140px);
+  }
+  .hero-art{display:none}
+  .hero-intro .eyebrow{color:var(--arena)}
+  .hero h1{color:#fff;margin:16px 0 20px}
+  .hero .lead{color:rgba(255,255,255,.82);max-width:32ch}
+  .hero-cta{margin-top:26px}
+}
 
 /* acerca */
 .acerca-grid{display:grid;gap:44px;align-items:start}
 @media(min-width:880px){
   /* La foto (col 1) ocupa el alto del texto; las credenciales van full-width abajo. */
   .acerca-grid{grid-template-columns:.85fr 1.15fr;gap:16px 72px;align-items:stretch}
-  .retrato{aspect-ratio:auto;height:100%;align-self:stretch}
+  .acerca-grid .retrato{aspect-ratio:auto;height:100%;max-width:none;align-self:stretch}
 }
 .retrato{position:relative;border-radius:18px;overflow:hidden;background:var(--arena);
-  aspect-ratio:4/5;max-width:420px}
-.retrato svg,.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  aspect-ratio:4/4.9;max-width:420px}
+.retrato svg,.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 35%}
 .retrato .tag{position:absolute;left:18px;bottom:16px;background:var(--fondo);
   color:var(--carbon-70);font-size:.8rem;padding:6px 13px;border-radius:20px}
 .acerca-body p{margin-bottom:18px;color:var(--carbon-70)}
