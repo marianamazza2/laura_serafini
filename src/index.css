@@ -137,7 +137,7 @@ section{padding:clamp(36px,5vw,64px) 0}
   .hero-cta .btn-primary{width:100%;justify-content:center}
   .hero-cta .btn-ghost{
     background:transparent;border:0;min-height:auto;padding:8px 0;
-    color:var(--terracota-osc);font-weight:600;justify-content:center;
+    color:var(--terracota);font-weight:600;justify-content:center;
   }
   .hero-cta .btn-ghost::after{content:'→';margin-left:.15em}
   .hero-cta .btn-ghost:hover{transform:none}
