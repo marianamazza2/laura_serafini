@@ -90,7 +90,7 @@ export function Contacto() {
         <Reveal className="contacto-intro">
           <span className="eyebrow">Escribime</span>
           <h2>
-            Demos el <Underline>primer paso</Underline>.
+            Demos el <Underline>primer paso</Underline>
           </h2>
           <p className="lead">{contacto.lead}</p>
           {/* WhatsApp directo — visible en desktop dentro del intro */}

@@ -9,7 +9,7 @@ export function QueEs() {
         <Reveal>
           <span className="eyebrow">Qué es</span>
           <h2>
-            El arte es el <Underline>medio</Underline>, no el fin.
+            El arte es el <Underline>medio</Underline>, no el fin
           </h2>
           <p className="lead">{queEs.lead}</p>
           {queEs.parrafos.map((p) => (
