@@ -15,8 +15,8 @@
   --carbon-70:rgba(51,48,43,.72);
   --carbon-45:rgba(51,48,43,.45);
   --linea:rgba(51,48,43,.14);
-  --serif:'Newsreader',Georgia,serif;
-  --titulo:'Newsreader',Georgia,serif;
+  --serif:'Outfit',system-ui,sans-serif;
+  --titulo:'Outfit',system-ui,sans-serif;
   --sans:'DM Sans',system-ui,sans-serif;
   --max:1120px;
 }
@@ -35,7 +35,7 @@ a{color:inherit}
   font-size:13px;letter-spacing:.22em;text-transform:uppercase;
   color:var(--terracota);font-weight:500;display:inline-block;
 }
-h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--titulo);font-weight:500;line-height:1.12;letter-spacing:-.02em}
 h1{font-size:clamp(2.9rem,7vw,4.6rem)}
 h2{font-size:clamp(2rem,4.4vw,3rem)}
 h3{font-size:clamp(1.25rem,2vw,1.5rem)}
@@ -251,7 +251,7 @@ section{padding:clamp(36px,5vw,64px) 0}
   .card-check{display:none}
   .card-num{
     display:block;font-family:var(--serif);font-size:2.4rem;line-height:1;
-    font-weight:400;color:var(--terracota);opacity:.9;margin-bottom:18px;
+    font-weight:500;color:var(--terracota);opacity:.9;margin-bottom:18px;
     letter-spacing:-.02em;
   }
   .card h3{margin:0 0 12px;font-size:1.28rem}
@@ -328,7 +328,7 @@ section{padding:clamp(36px,5vw,64px) 0}
 .cita{background:var(--terracota);color:var(--fondo);text-align:center}
 .cita blockquote{max-width:34ch;margin:0 auto}
 .cita blockquote p{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.2rem);
-  line-height:1.35;font-weight:400}
+  line-height:1.35;font-weight:500;letter-spacing:-.02em}
 .cita cite{display:block;margin-top:26px;font-style:normal;font-size:.95rem;
   letter-spacing:.02em;color:var(--fondo);opacity:.85}
 

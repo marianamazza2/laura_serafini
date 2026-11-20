@@ -3,9 +3,11 @@ import { contacto, site } from '@/data/content'
 import { Reveal } from './Reveal'
 import { Underline } from './Underline'
 
-// Endpoint de Formspree (formspree.io → New form → copiar el ID, ej: "xanbygkd").
-// Se pega en .env como VITE_FORMSPREE_ID.
-const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined
+// Endpoint de Formspree (formspree.io → el form → ID al final de la URL).
+// El ID es público (viaja en cada envío), así que va en el código y no hace
+// falta configurarlo en Vercel. VITE_FORMSPREE_ID en .env lo sobrescribe.
+const FORMSPREE_ID =
+  (import.meta.env.VITE_FORMSPREE_ID as string | undefined) || 'meajoovp'
 
 type Status = 'idle' | 'loading' | 'ok' | 'error'
 
