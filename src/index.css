@@ -195,7 +195,26 @@ section{padding:clamp(36px,5vw,64px) 0}
   display:flex;flex-wrap:wrap;gap:10px}
 .cred span{font-size:.85rem;background:var(--terracota);color:var(--fondo);
   padding:7px 14px;border-radius:20px}
-@media(max-width:639px){.cred{display:none}}
+/* En desktop la pista y el grupo no generan caja: las pills fluyen directo en .cred. */
+.cred-pista,.cred-grupo{display:contents}
+.cred-grupo[aria-hidden]{display:none}
+@media(max-width:879px){
+  /* Cinta a sangre en una sola línea: avanza sola de derecha a izquierda.
+     El grupo duplicado hace que el bucle no tenga corte. */
+  .cred{margin:-34px -24px 0;padding:0 24px;border-top:0;min-width:0;display:block;overflow:hidden}
+  .cred-pista{display:flex;width:max-content;animation:cred-cinta 28s linear infinite}
+  .cred-grupo,.cred-grupo[aria-hidden]{display:flex;gap:10px;padding-right:10px}
+  .cred span{flex:none;white-space:nowrap}
+  .cred:hover .cred-pista,.cred:active .cred-pista{animation-play-state:paused}
+}
+@keyframes cred-cinta{to{transform:translateX(-50%)}}
+@media(max-width:879px) and (prefers-reduced-motion:reduce){
+  /* Sin movimiento automático: se desliza con el dedo. */
+  .cred{overflow-x:auto;scrollbar-width:none}
+  .cred::-webkit-scrollbar{display:none}
+  .cred-pista{animation:none}
+  .cred-grupo[aria-hidden]{display:none}
+}
 
 /* que es */
 .quees{background:var(--fondo);color:var(--carbon)}

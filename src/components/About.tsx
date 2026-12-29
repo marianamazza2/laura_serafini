@@ -16,9 +16,16 @@ export function About() {
           ))}
         </Reveal>
         <Reveal className="cred">
-          {credenciales.map((c) => (
-            <span key={c}>{c}</span>
-          ))}
+          <div className="cred-pista">
+            {/* El segundo grupo es una copia para el bucle continuo en mobile. */}
+            {[false, true].map((copia) => (
+              <div className="cred-grupo" key={String(copia)} aria-hidden={copia || undefined}>
+                {credenciales.map((c) => (
+                  <span key={c}>{c}</span>
+                ))}
+              </div>
+            ))}
+          </div>
         </Reveal>
       </div>
     </section>
